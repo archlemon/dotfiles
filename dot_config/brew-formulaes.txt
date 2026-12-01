@@ -1,5 +1,4 @@
 btop
-can1357/tap/omp
 charmbracelet/tap/crush
 claude-code-router
 composer
@@ -22,7 +21,6 @@ prettierd
 rustup
 tmux
 tree
-typescript-language-server
 vim
 zsh
 zsh-autosuggestions
