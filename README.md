@@ -18,6 +18,11 @@ git clone https://github.com/archlemon/dotfiles.git ~/.local/share/chezmoi
 ~/.local/share/chezmoi/install.sh
 ```
 
+Some files are encrypted with [age](https://age-encryption.org/). Before the
+`dotfiles` step, copy the age identity from the password manager to
+`~/.config/chezmoi/key.txt` (mode `600`), or `chezmoi apply` fails to decrypt
+them.
+
 The installer detects Arch or macOS and runs these steps in order. Every step
 is idempotent, so it's safe to re-run after a failure or to pick up new
 packages.
@@ -71,6 +76,7 @@ take effect. A few machine-specific steps remain manual; see
 | `.config/firefox-userjs/user.js`       | Firefox prefs, copied into a profile by hand       |
 | `.local/bin`                           | `nn` (new note), `np` (open last note), `godot-nvim.sh` |
 | `.config/*.txt`                        | Package lists used by the installer                |
+| `.claude`, `.agents/skills`            | Claude Code settings, hooks and skills; `CLAUDE.md` and `settings.json` are encrypted |
 
 ### Package lists
 

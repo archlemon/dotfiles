@@ -82,6 +82,7 @@ compinit
 
 export EDITOR=nvim
 export VISUAL=nvim
+export CLAUDE_ENV_FILE="$HOME/.claude/zsh-compat.sh"
 
 if [[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
   source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
