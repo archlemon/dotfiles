@@ -30,6 +30,7 @@ packages.
 | Step        | Arch                                                       | macOS                                  |
 | ----------- | ---------------------------------------------------------- | -------------------------------------- |
 | `bootstrap` | `git`, `base-devel`, `chezmoi`, builds `yay` from the AUR  | Homebrew, `chezmoi`                    |
+| `git`       | Prompts for global `user.name` and `user.email` if unset   | same                                   |
 | `dotfiles`  | `chezmoi init --apply archlemon/dotfiles`                  | same                                   |
 | `packages`  | `yay -S --needed` everything in `arch-packages.txt`        | `brew-formulaes.txt`, `brew-casks.txt` |
 | `flatpak`   | Adds Flathub, installs `flatpak-list.txt`                  | skipped                                |

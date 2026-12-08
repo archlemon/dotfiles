@@ -11,7 +11,7 @@
 set -euo pipefail
 
 REPO="${DOTFILES_REPO:-archlemon/dotfiles}"
-ALL_STEPS="bootstrap dotfiles packages flatpak npm pipx ohmyzsh rust shell services settings"
+ALL_STEPS="bootstrap git dotfiles packages flatpak npm pipx ohmyzsh rust shell services settings"
 
 ASSUME_YES=0
 DRY_RUN=0
@@ -34,6 +34,7 @@ Options:
 
 Steps, in order:
   bootstrap  Arch: git, base-devel, yay, chezmoi. macOS: Homebrew, chezmoi
+  git        Prompt for global git user.name and user.email if unset
   dotfiles   chezmoi init --apply $REPO (or chezmoi apply if already set up)
   packages   Arch: yay -S arch-packages.txt. macOS: brew formulae and casks
   flatpak    Add Flathub and install flatpak-list.txt (Linux only)
@@ -197,6 +198,32 @@ step_bootstrap() {
     fi
     have chezmoi || run brew install chezmoi
   fi
+}
+
+step_git() {
+  have git || [[ $DRY_RUN -eq 1 ]] || die "git is not installed; run the bootstrap step"
+  local key value
+  for key in user.name user.email; do
+    value="$(git config --global --get "$key" 2>/dev/null || true)"
+    if [[ -n $value ]]; then
+      info "$key already set: $value"
+      continue
+    fi
+    if [[ $DRY_RUN -eq 1 ]]; then
+      info "+ git config --global $key <prompted>"
+      continue
+    fi
+    if [[ $ASSUME_YES -eq 1 || ! -t 0 ]]; then
+      warn "$key not set; run: git config --global $key \"...\""
+      continue
+    fi
+    read -rp "    git $key: " value
+    if [[ -z $value ]]; then
+      warn "$key left unset"
+      continue
+    fi
+    run git config --global "$key" "$value"
+  done
 }
 
 step_dotfiles() {
