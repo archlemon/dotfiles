@@ -4,6 +4,7 @@ set -euo pipefail
 CRIT=80
 tooltip=""
 max_temp=0
+max_line=""
 
 read_sys() {
   cat "$1" 2>/dev/null
@@ -16,10 +17,12 @@ for zone in /sys/class/thermal/thermal_zone*; do
   raw_temp=$(read_sys "$zone/temp") || continue
   temp=$(( raw_temp / 1000 ))
 
-  tooltip+="$(printf "%3d°C | %s\n" "$temp" "$name")"$'\n'
+  line=$(printf "%3d°C | %s" "$temp" "$name")
+  tooltip+="$line"$'\n'
 
   if (( temp > max_temp )); then
     max_temp=$temp
+    max_line=$line
   fi
 done
 
@@ -39,12 +42,16 @@ for temp_file in /sys/class/hwmon/hwmon*/temp*_input; do
   raw_temp=$(read_sys "$temp_file") || continue
   temp=$(( raw_temp / 1000 ))
 
-  tooltip+="$(printf "%3d°C | %s (%s)\n" "$temp" "$label" "$name")"$'\n'
+  line=$(printf "%3d°C | %s (%s)" "$temp" "$label" "$name")
+  tooltip+="$line"$'\n'
 
   if (( temp > max_temp )); then
     max_temp=$temp
+    max_line=$line
   fi
 done
+
+[[ -n "$max_line" ]] && tooltip="$max_line"$'\n\n'"$tooltip"
 
 perc=$max_temp
 (( perc < 0 )) && perc=0
