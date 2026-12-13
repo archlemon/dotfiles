@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="shot-monitor">
+        <property name="label">Screenshot monitor (LMB)</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="shot-window">
+        <property name="label">Screenshot window (MMB)</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="shot-region">
+        <property name="label">Screenshot region</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="delimiter1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="rec-monitor">
+        <property name="label">Record monitor</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="rec-window">
+        <property name="label">Record window</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="rec-region">
+        <property name="label">Record region</property>
+      </object>
+    </child>
+  </object>
+</interface>

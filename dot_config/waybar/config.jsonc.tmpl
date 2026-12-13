@@ -231,8 +231,17 @@
     "custom/screenshot": {
         "format": "",
         "on-click": "hyprshot -m output",
-        "on-click-right": "hyprshot -m region",
         "on-click-middle": "hyprshot -m window",
+        "menu": "on-click-right",
+        "menu-file": "~/.config/waybar/screenshot_menu.xml",
+        "menu-actions": {
+            "shot-monitor": "hyprshot -m output",
+            "shot-window": "hyprshot -m window",
+            "shot-region": "hyprshot -m region",
+            "rec-monitor": "hyprcap -vv rec monitor:active -w -o ~/Videos/Captures -f capture_$(date +%F_%H-%M-%S).mp4",
+            "rec-window": "hyprcap -vv rec window -w -o ~/Videos/Captures -f capture_$(date +%F_%H-%M-%S).mp4",
+            "rec-region": "hyprcap -vv rec region -w -o ~/Videos/Captures -f capture_$(date +%F_%H-%M-%S).mp4",
+        },
     },
     "custom/agents": {
         "exec": "~/.config/waybar/scripts/agents.sh",
