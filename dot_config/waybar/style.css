@@ -167,6 +167,10 @@
 	color: @white;
 }
 
+#custom-screenshot.recording {
+	color: @red;
+}
+
 .modules-left, .modules-right {
 	margin: 0px 0.5rem;
 }

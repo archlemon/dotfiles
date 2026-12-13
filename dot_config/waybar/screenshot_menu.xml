@@ -34,5 +34,10 @@
         <property name="label">Record region</property>
       </object>
     </child>
+    <child>
+      <object class="GtkMenuItem" id="rec-stop">
+        <property name="label">Stop recording (LMB/MMB)</property>
+      </object>
+    </child>
   </object>
 </interface>
