@@ -101,8 +101,11 @@ Waybar picks its output and the backlight and battery modules. Known hosts are
 `matt-b650iax`, `framework` and `matt-z13`; any other host gets the defaults.
 Add a branch to both templates when setting up a new machine.
 
-Machine-local shell config goes in `~/.zshrc.local`, which `.zshrc` sources if
-present and chezmoi doesn't manage.
+Machine-local shell config goes in `~/.zshrc.local` and `~/.profile.local`,
+which `.zshrc` and `.profile` source if present (`.profile.local` last, so it
+can override shared aliases). chezmoi doesn't manage
+either, so put machine-specific aliases and env vars there instead of
+committing them.
 
 ## Day to day
 

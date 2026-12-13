@@ -26,3 +26,5 @@ export PATH="$PATH:/Users/matt/.lmstudio/bin"
 
 # Added by Antigravity CLI installer
 export PATH="/home/matt/.local/bin:$PATH"
+
+if [ -f "$HOME/.profile.local" ]; then . "$HOME/.profile.local"; fi
