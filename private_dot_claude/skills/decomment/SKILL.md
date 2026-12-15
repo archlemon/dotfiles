@@ -23,9 +23,9 @@ Default target: files the user names, or the working diff (`git diff`, staged + 
 - **Doc comments on exported/public API** — `///`, `/** */`, JSDoc, Go doc comments, Python docstrings, rustdoc, XML doc, Javadoc. These feed LSPs, hover tooltips, and generated docs. Keep even when they restate the signature.
 - **Docstrings that tooling reads** — Sphinx, pydoc, `help()`, OpenAPI/Swagger annotations, GraphQL descriptions, protobuf comments, JSON Schema `description`.
 - **Type/shape declarations in comments** — JSDoc `@param`/`@returns`/`@typedef`, `# type:` comments, Flow, TS triple-slash directives.
-- **Directives and pragmas** — `// nolint`, `# noqa`, `# pylint: disable`, `// eslint-disable`, `// @ts-ignore`, `#pragma`, `// go:build`, `// Deprecated:`, `// SAFETY:`, `// codegen: do not edit`, coverage/ignore markers. These are load-bearing to tools.
+- **Directives and pragmas** — `//nolint`, `# noqa`, `# pylint: disable`, `// eslint-disable`, `// @ts-ignore`, `#pragma`, `//go:build`, `// Deprecated:`, `// SAFETY:`, `// codegen: do not edit`, coverage/ignore markers. These are load-bearing to tools.
 - **Licenses / copyright headers / SPDX.**
-- **Why-comments** — rationale, tradeoff, rejected alternative, historical reason. "Ordered before X because Y initializes the pool."
+- **Why-comments** — rationale, tradeoff, rejected alternative, historical reason. "Ordered before X because Y initializes the pool." Applies to comments that predate this session. For comments added in this session, keep only what passes the allowed-comment test in `~/.claude/CLAUDE.md`.
 - **External-constraint comments** — upstream bug workarounds, spec/RFC references, protocol quirks, API rate limits, browser/vendor quirks, links to issues or docs.
 - **Non-obvious correctness notes** — lock ordering, invariants, thread-safety, overflow/precision, retry semantics, timing/ordering assumptions.
 - **Dense-logic explanation** — bit twiddling, math-heavy code, hand-rolled parsers, state machines, dynamic programming, crypto, custom allocators. A one-line summary of *what* the block computes is legitimate here.
