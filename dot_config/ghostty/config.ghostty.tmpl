@@ -1,3 +1,6 @@
+{{ if eq .chezmoi.os "darwin" -}}
+command = /bin/zsh -lic 'exec tmux new -c ~'
+{{ end -}}
 confirm-close-surface = false
 font-size = 13
 theme = Catppuccin Mocha
