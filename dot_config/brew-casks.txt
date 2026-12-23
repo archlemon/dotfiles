@@ -9,6 +9,7 @@ codex
 cursor
 cursor-cli
 discord
+ghostty
 github
 godot
 handbrake-app
