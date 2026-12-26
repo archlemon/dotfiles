@@ -11,6 +11,7 @@ gemini-cli
 gh
 glow
 go
+golangci-lint
 neovim
 node
 opencode
