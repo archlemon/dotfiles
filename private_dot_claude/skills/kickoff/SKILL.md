@@ -70,7 +70,7 @@ Read the mode file and `${CLAUDE_SKILL_DIR}/reference/stack.md` now. For anythin
 
 ### 3. Ask about the product
 
-Ask until you are ready to build, in rounds of up to four questions, with your recommendation first.
+Ask until you are ready to build, in rounds of up to four questions, with your recommendation first. Ask every question with `AskUserQuestion`, so each has options to pick from. Never list open questions only in text.
 
 - Ask only what changes the product and has no clear answer. The mode file lists the usual topics.
 - Don't ask about anything `reference/stack.md` settles.
