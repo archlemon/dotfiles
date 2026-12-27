@@ -64,6 +64,7 @@ setopt IGNORE_EOF
 
 KEYTIMEOUT=1
 . "$HOME/.cargo/env"
+[ -d /opt/homebrew/opt/rustup/bin ] && export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/home/matt/.lmstudio/bin"
