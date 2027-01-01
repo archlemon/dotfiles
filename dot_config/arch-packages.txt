@@ -54,6 +54,7 @@ neovim
 nerd-fonts
 nodejs
 nwg-look
+openai-codex-bin
 openbsd-netcat
 opencode-bin
 openssh
